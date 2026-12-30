@@ -6,13 +6,16 @@
     "api_key_env": "DEEPSEEK_API_KEY"
   },
   "email": {
-  "enabled": true,
-  "imap_server": "imap.qq.com",
-  "smtp_server": "smtp.qq.com",
-  "smtp_port": 465,
-  "email_address": "133044050@qq.com",
-  "subscribers": ["363629990@qq.com", "X@VIZEN.ORG"]
-},
+    "enabled": true,
+    "imap_server": "imap.qq.com",
+    "imap_enabled": false,
+    "smtp_server": "smtp.qq.com",
+    "smtp_port": 465,
+    "smtp_username": "133044050@qq.com",
+    "email_address": "133044050@qq.com",
+    "password_env": "EMAIL_PASSWORD",
+    "sender_name": "Horizon Daily"
+  },
   "sources": {
     "rss": [
       {
