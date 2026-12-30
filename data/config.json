@@ -7,11 +7,23 @@
   },
   "email": {
     "enabled": true,
-    "smtp_host": "${SMTP_HOST}",
+    "imap_server": "imap.qq.com",
+    "smtp_server": "${SMTP_HOST}",
     "smtp_port": "${SMTP_PORT}",
-    "smtp_user": "${SMTP_USER}",
+    "email_address": "${SMTP_USER}",
     "smtp_password": "${SMTP_PASSWORD}",
-    "from_email": "${SMTP_USER}",
     "to_emails": ["${EMAIL_TO}", "${EMAIL_TO_2}"]
+  },
+  "sources": {
+    "rss": [
+      {
+        "name": "36氪",
+        "url": "https://36kr.com/feed"
+      },
+      {
+        "name": "少数派",
+        "url": "https://sspai.com/feed"
+      }
+    ]
   }
 }
