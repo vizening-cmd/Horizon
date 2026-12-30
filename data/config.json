@@ -6,14 +6,13 @@
     "api_key_env": "DEEPSEEK_API_KEY"
   },
   "email": {
-    "enabled": true,
-    "imap_server": "imap.qq.com",
-    "smtp_server": "${SMTP_HOST}",
-    "smtp_port": "${SMTP_PORT}",
-    "email_address": "${SMTP_USER}",
-    "smtp_password": "${SMTP_PASSWORD}",
-    "to_emails": ["${EMAIL_TO}", "${EMAIL_TO_2}"]
-  },
+  "enabled": true,
+  "imap_server": "imap.qq.com",
+  "smtp_server": "smtp.qq.com",
+  "smtp_port": 465,
+  "email_address": "133044050@qq.com",
+  "subscribers": ["363629990@qq.com", "X@VIZEN.ORG"]
+},
   "sources": {
     "rss": [
       {
