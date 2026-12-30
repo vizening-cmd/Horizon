@@ -23,6 +23,29 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
+      - name: Prepare email subscribers
+        env:
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_TO_2: ${{ secrets.EMAIL_TO_2 }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+
+          subs = []
+          for name in ("EMAIL_TO", "EMAIL_TO_2"):
+              value = os.environ.get(name, "").strip()
+              if value and value not in subs:
+                  subs.append(value)
+
+          if not subs:
+              sys.exit("No recipients: set EMAIL_TO (and optionally EMAIL_TO_2) in repository secrets.")
+
+          with open("data/subscribers.json", "w", encoding="utf-8") as f:
+              json.dump(subs, f, ensure_ascii=False, indent=2)
+
+          print(f"Prepared {len(subs)} subscriber(s).")
+          PY
+
       - name: Run Horizon
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
